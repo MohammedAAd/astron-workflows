@@ -1,0 +1,189 @@
+flowMeta:
+  name: 英语作文批改20260227053532
+  description: 英语作文批改助手
+  avatarIcon: https://oss-beijing-m8.openstorage.cn/SparkBotProd/icon/common/emojiitem_00_10@2x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]},"textToSpeech":{"enabled":true,"vcn_cn":"aisjiuxu","vcn_en":""}}'
+  category: 13
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: -209.35901960784315
+      y: 267.20866666666666
+    positionAbsolute:
+      x: -209.35901960784315
+      y: 267.20866666666666
+    type: custom
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: 开始
+      status: ''
+      nodeMeta:
+        aliasName: 开始节点
+        nodeType: 基础节点
+      inputs: [
+        ]
+      outputs:
+      - id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: 用户本轮对话输入内容
+        required: true
+        deleteDisabled: true
+      nodeParam: {
+        }
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: 工作流的开启节点，用于定义流程调用所需的业务变量信息。
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: false
+    width: 362
+    height: 82
+    position:
+      x: 886.8833333333332
+      y: 343.91588235294114
+    positionAbsolute:
+      x: 886.8833333333332
+      y: 343.91588235294114
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: 结束
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        aliasName: 结束节点
+        nodeType: 基础节点
+      inputs:
+      - id: 82de2b42-a059-4c98-bffb-b6b4800fcac9
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: cc6eed3e-3c31-4385-8e2f-78aa5d2554e7
+              nodeId: ifly-code::6a14d21f-a68a-431e-9607-9d1346ab04ad
+              name: key0
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        template: |+
+          {{output}}
+
+
+        streamOutput: true
+        outputMode: 1
+        templateErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: 工作流的结束节点，用于输出工作流运行后的最终结果。
+      updatable: false
+  - id: ifly-code::6a14d21f-a68a-431e-9607-9d1346ab04ad
+    dragging: false
+    selected: false
+    width: 362
+    height: 108
+    position:
+      x: 243.95971868216634
+      y: 391.96184798426697
+    positionAbsolute:
+      x: 243.95971868216634
+      y: 391.96184798426697
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Code_1
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: 工具
+        aliasName: 代码
+      inputs:
+      - id: 4866dc5f-94db-4c6b-84f3-7b10293a7157
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+              name: AGENT_USER_INPUT
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: cc6eed3e-3c31-4385-8e2f-78aa5d2554e7
+        name: key0
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      - id: 0ab60871-7a03-4d64-bd5b-93ed90ddfbfb
+        name: key1
+        nameErrMsg: ''
+        schema:
+          type: array-string
+          default: ''
+      - id: 2ad2b589-9bdf-4e2b-97f7-9c312c5ed7b1
+        name: key2
+        nameErrMsg: ''
+        schema:
+          type: object
+          properties:
+          - id: c9e4313d-3831-4083-84b7-50352dcf6fdb
+            name: key21
+            required: true
+            type: string
+            default: ''
+          default: ''
+      nodeParam:
+        code: "def main(input: str) -> str:\n    \"\"\"\n    Workflow importé - Analyse\
+          \ de texte\n    Compte les mots et caractères\n    \"\"\"\n    words = len(input.split())\n\
+          \    chars = len(input)\n    \n    return f\"Analyse: {words} mots, {chars}\
+          \ caractères\""
+        appId: 680ab54f
+        uid: 91c02171-28e9-4108-9ace-99ec6432e6f8
+        codeErrMsg: ''
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/codeIcon.png
+      description: Provides code development capability for developers, currently
+        only supports Python language. Allows parameters to be passed in using defined
+        variables, and the return statement is used to output the result of the function.
+      updatable: false
+  edges:
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    target: ifly-code::6a14d21f-a68a-431e-9607-9d1346ab04ad
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-ifly-code::6a14d21f-a68a-431e-9607-9d1346ab04ad
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
+  - source: ifly-code::6a14d21f-a68a-431e-9607-9d1346ab04ad
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-ifly-code::6a14d21f-a68a-431e-9607-9d1346ab04ad-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      type: arrow
+      color: '#6356EA'
+    data:
+      edgeType: curve
